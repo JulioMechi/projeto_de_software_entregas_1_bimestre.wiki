@@ -1,10 +1,10 @@
-# Entrega N1: Protótipo de Telas e Modelo de Domínio
+# Entrega N1: Protótipo de Telas
 
 **Sistema:** Plataforma Minha Refeição
 **Cenário de Uso:** Assinar Plano de Refeições
 **Ator Principal:** Assinante
 
-Bem-vindos à documentação da nossa primeira entrega (N1) da disciplina de Projeto de Software. Esta página detalha a interface elaborada pelo nosso grupo para o fluxo principal de assinatura de marmitas e o mapeamento das regras de negócio para o Modelo de Classes de Domínio.
+Bem-vindos à documentação da nossa primeira entrega (N1) da disciplina de Projeto de Software. Esta página detalha a interface elaborada pelo nosso grupo para o fluxo principal de assinatura de marmitas. O Modelo de Classes de Domínio está na página [Modelo de Domínio](Modelo-de-Dominio).
 
 Integrantes: 
 Giovani de Oliveira Cestari Ra: 10738542.
@@ -23,7 +23,7 @@ Giovani de Oliveira Cestari Ra: 10738542.
 
 ## 1. Storyboard: Sequência de Navegação (Caminho Feliz)
 
-Desenvolvemos o nosso protótipo estruturado em 7 etapas principais de navegação, guiando o assinante de forma intuitiva até a conclusão e aprovação do pedido[cite: 1]. Abaixo detalhamos o comportamento de cada tela:
+Desenvolvemos o nosso protótipo estruturado em 7 etapas principais de navegação, guiando o assinante de forma intuitiva até a conclusão e aprovação do pedido. Abaixo detalhamos o comportamento de cada tela:
 
 *   **Passo 1: Autenticação (`ScreenAuth`)**
     *   O usuário insere o celular (com máscara de formatação automática `(XX) XXXXX-XXXX`).
@@ -88,23 +88,9 @@ Desenvolvemos o nosso protótipo estruturado em 7 etapas principais de navegaç�
 
 ## 2. Tratamento de Fluxos Alternativos na Interface
 
-Para garantir a robustez da experiência do usuário, mapeamos os fluxos alternativos[cite: 1] diretamente nas regras de bloqueio e alertas da nossa interface:
+Para garantir a robustez da experiência do usuário, mapeamos os fluxos alternativos diretamente nas regras de bloqueio e alertas da nossa interface:
 
 *   **FA1 (Bloqueio de Menu por Preferência):** No Passo 4, caso nenhuma refeição da aba atual seja compatível com a preferência alimentar previamente selecionada (ex: uma aba inteira de carnes para um usuário vegetariano), a interface exibe um *Empty State* informando "Nenhum item disponível" e orienta a navegação para outras categorias.
 *   **FA2 (Limite de Refeições do Plano):** Durante a seleção do cardápio, ao atingir o limite exato de refeições permitidas pelo plano (`remaining === 0`), a barra de progresso fica verde e o sistema desabilita instantaneamente todos os botões de adição (`+`), impedindo que o usuário ultrapasse a cota contratada.
 *   **FA3 (Validação de Formulários e Pagamento):** Os botões de avanço ("Ir para Pagamento", "Confirmar Assinatura") permanecem bloqueados visualmente e funcionalmente até que todas as regras de preenchimento sejam satisfeitas (ex: CEP incompleto ou dados de cartão inválidos), prevenindo requisições incorretas.
 
----
-
-## 3. Diagrama de Classes de Domínio
-
-Com base na implementação das telas e das entidades que manipulamos no estado da aplicação, modelamos a seguinte estrutura para o negócio.
-<img width="855" height="827" alt="image" src="https://github.com/user-attachments/assets/808f0e52-e00a-4e3d-b184-d769925c5bba" />
-
-
-## 3.1. Justificativas do nosso Design (Orientação a Objetos)
-Associação de Preferências: Projetamos a classe Refeicao com uma relação direta com PreferenciaAlimentar, o que nos permite filtrar o cardápio dinamicamente com base nas restrições do cliente.
-
-Composição de Pedido: Centralizamos a lógica do carrinho na própria entidade Assinatura (através da composição forte *-- com ItemPedido), refletindo exatamente o estado global da nossa interface.
-
-Tipagem Forte: Optamos por utilizar Enums (Periodicidade, CategoriaRefeicao e PreferenciaAlimentar) para proteger as regras de negócio, garantir a integridade dos dados inseridos e manter o baixo acoplamento do sistema.
