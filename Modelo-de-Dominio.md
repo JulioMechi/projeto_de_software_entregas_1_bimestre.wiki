@@ -1,5 +1,11 @@
 # Modelo de Domínio
 
+Integrantes: 
+Giovani de Oliveira Cestari Ra: 10738542.
+/ Guilherme Ruotolo da Costa Ra: 10736376.
+/ Julio Cesar Nunes Mechi Ra: 10737836. 
+
+
 ## Diagrama de classes de domínio
 
 ![Diagrama de classes de domínio](diagrama_dominio_entrega_n1.png)
